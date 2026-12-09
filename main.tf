@@ -32,5 +32,15 @@ resource "azurerm_bot_service_azure_bot" "bot_service_azure_bots" {
   cmk_key_vault_key_url                 = each.value.cmk_key_vault_key_url
   icon_url                              = each.value.icon_url
   tags                                  = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
